@@ -1,0 +1,181 @@
+/**
+ * modules/planner/planner.css
+ * Thème Premium Noir & Or - Pleine page
+ */
+
+.hidden { display: none !important; }
+
+/* === VUE PRINCIPALE === */
+#planner-grid {
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+    gap: 25px;
+}
+
+.plan-card {
+    background: var(--color-container); 
+    border-radius: 12px; 
+    padding: 25px; 
+    border: 1px solid var(--color-border);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+    color: var(--color-text); 
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.plan-card:hover { 
+    border-color: var(--color-primary); 
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 25px rgba(191, 169, 141, 0.15);
+}
+
+.card-new-plan {
+    border: 2px dashed var(--color-primary); 
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    min-height: 180px; cursor: pointer; font-weight: bold; color: var(--color-primary); font-size: 1.1em;
+    border-radius: 12px; background: rgba(191, 169, 141, 0.05); transition: all 0.2s;
+}
+.card-new-plan svg { width: 40px; fill: currentColor; }
+.card-new-plan:hover { background: rgba(191, 169, 141, 0.15); transform: scale(1.02); }
+
+
+/* === VUE ÉDITEUR (Nouvelle Page) === */
+.editor-main-layout {
+    display: grid;
+    grid-template-columns: 1fr 450px;
+    gap: 30px;
+    max-width: 1500px;
+    width: 100%;
+    margin: 30px auto;
+    padding: 0 20px;
+    flex-grow: 1;
+    height: calc(100vh - 130px);
+}
+
+.editor-left-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    height: 100%;
+    overflow: hidden;
+}
+
+.editor-card {
+    background: var(--color-container);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.editor-right-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Inputs Premium */
+.premium-input {
+    width: 100%;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1em;
+    margin-bottom: 15px;
+    transition: all 0.3s;
+    box-sizing: border-box;
+}
+.premium-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background: rgba(0,0,0,0.5);
+    box-shadow: 0 0 0 3px rgba(191, 169, 141, 0.1);
+}
+.search-input { margin-bottom: 20px; font-size: 1.1em; }
+
+/* NOUVEAU : Tags de filtre */
+.tag-filters { 
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; 
+}
+.tag-filter-btn {
+    background: rgba(255,255,255,0.05); border: 1px solid var(--color-border);
+    color: var(--color-text); padding: 6px 14px; border-radius: 20px;
+    font-size: 0.85em; cursor: pointer; transition: all 0.2s; font-family: inherit;
+}
+.tag-filter-btn:hover { 
+    border-color: var(--color-primary); background: rgba(191,169,141,0.1); 
+}
+.tag-filter-btn.active { 
+    background: var(--color-primary); color: #000; border-color: var(--color-primary); font-weight: 600; 
+}
+
+/* Listes de l'éditeur */
+.premium-list {
+    list-style: none; padding: 0; margin: 0; overflow-y: auto; flex-grow: 1; padding-right: 10px;
+}
+.premium-list::-webkit-scrollbar, .premium-mini-grid::-webkit-scrollbar { width: 6px; }
+.premium-list::-webkit-scrollbar-thumb, .premium-mini-grid::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+
+.plan-item {
+    background: rgba(255,255,255,0.03); border: 1px solid var(--color-border);
+    border-radius: 8px; padding: 12px 15px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: border-color 0.2s; color: var(--color-text);
+}
+.plan-item:hover { border-color: var(--color-primary); }
+
+.plan-item-left { display: flex; align-items: center; gap: 15px; }
+.drag-handle { cursor: grab; font-size: 1.5em; opacity: 0.3; transition: opacity 0.2s; }
+.plan-item:hover .drag-handle { opacity: 1; color: var(--color-primary); }
+.plan-item img { height: 110px; width: 180px; object-fit: contain; background: #BFA98D; border-radius: 4px; border: 1px solid var(--color-border); transform: translateZ(0); backface-visibility: hidden; image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; }
+
+.premium-mini-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; overflow-y: auto; padding-right: 10px; padding-bottom: 20px;
+}
+
+.selector-item {
+    background: var(--color-container); border: 1px solid var(--color-border);
+    border-radius: 8px; padding: 15px; display: flex; flex-direction: column; align-items: center; text-align: center;
+    cursor: pointer; transition: all 0.2s; color: var(--color-text);
+}
+.selector-item:hover { 
+    border-color: var(--color-primary); transform: translateY(-3px); box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.selector-item img, .selector-item .preview-placeholder { width: 100%; height: 110px; object-fit: contain; border-radius: 4px; border: 1px solid var(--color-border); background: #BFA98D; margin-bottom: 10px; display:flex; align-items:center; justify-content:center; transform: translateZ(0); backface-visibility: hidden; image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; }
+.selector-item-content { display: flex; flex-direction: column; width: 100%; align-items: center; }
+.selector-item-title { font-weight: bold; color: var(--color-text); font-size: 1em; }
+.selector-item-add { font-size: 0.8em; color: var(--color-primary); margin-top: 6px; font-weight: 600; text-transform: uppercase; background: rgba(191,169,141,0.1); padding: 4px 8px; border-radius: 4px; }
+/* RESPONSIVE PLANIFICATEUR */
+@media (max-width: 1024px) {
+    .editor-main-layout {
+        grid-template-columns: 1fr; /* Passe d'un layout "1fr 450px" à 1 seule colonne */
+        height: auto;
+    }
+    .editor-right-panel {
+        margin-top: 20px;
+        min-height: 400px;
+    }
+}
+
+/* --- DESIGN DES DOSSIERS (PLANNER) --- */
+.folder-card {
+    background: var(--color-container); border: 1px solid var(--color-border);
+    border-radius: 10px; padding: 20px; display: flex; align-items: center; gap: 20px;
+    cursor: pointer; transition: all 0.2s; box-shadow: var(--shadow-soft); position: relative;
+    color: var(--color-text);
+}
+.folder-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lifted); border-color: var(--color-primary); }
+.folder-icon { display: flex; align-items: center; justify-content: center; }
+.folder-info { flex-grow: 1; }
+.folder-info h3 { margin: 0 0 5px 0; font-size: 1.2em; color: var(--color-text); }
+.folder-info p { margin: 0; font-size: 0.9em; opacity: 0.7; color: var(--color-text); }
+.folder-btn-delete {
+    position: absolute; top: 15px; right: 15px; background: transparent; border: none;
+    color: #ff4444; cursor: pointer; opacity: 0; transition: opacity 0.2s;
+}
+.folder-card:hover .folder-btn-delete { opacity: 1; }
+.folder-btn-delete svg { width: 24px; height: 24px; fill: currentColor; }
+
+#btn-back-plan-folders:hover { background: var(--color-primary); color: #111; border-color: var(--color-primary); }

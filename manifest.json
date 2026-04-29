@@ -1,9 +1,10 @@
 {
   "name": "ORB Tactical Board",
-  "short_name": "ORB Board",
+  "short_name": "ORB Playbook",
+  "description": "Tableau tactique et gestion d'équipe de basketball hors-ligne",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#212121",
+  "background_color": "#1a1a1a",
   "theme_color": "#BFA98D",
   "orientation": "any",
   "icons": [
