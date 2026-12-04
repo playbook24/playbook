@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORB - Aide & Prise en main</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css">
+    
+    <style>
+        .help-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--color-container);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lifted);
+            border: 1px solid var(--color-border);
+            line-height: 1.6;
+        }
+        
+        .help-container h2 { color: var(--color-text); margin-top: 0; font-family: var(--font-title); letter-spacing: 1px; }
+        .help-container h3 { color: var(--color-primary); margin-top: 30px; border-bottom: 2px solid var(--color-border); padding-bottom: 8px; }
+        .help-container ul { padding-left: 20px; }
+        .help-container li { margin-bottom: 10px; }
+        .help-container strong { color: var(--color-text); }
+        
+        .warning-box {
+            background-color: rgba(var(--color-primary-rgb, 187, 146, 67), 0.1);
+            border-left: 4px solid var(--color-primary);
+            padding: 15px;
+            margin-top: 30px;
+            border-radius: 4px;
+        }
+
+        details {
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 15px 20px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: var(--color-primary);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.2);
+            transition: background 0.3s;
+        }
+
+        summary:hover {
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '+';
+            font-size: 1.5em;
+            color: var(--color-text);
+            transition: transform 0.3s;
+        }
+
+        details[open] summary::after {
+            content: '−';
+        }
+
+        .details-content {
+            padding: 20px;
+            border-top: 1px solid var(--color-border);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .help-container {
+                padding: 15px !important;
+                margin: 10px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-content" style="display: flex; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%;">
+            <a href="../../index.html" onclick="sessionStorage.clear()" style="color: white; text-decoration: none; display: flex; align-items: center; transition: transform 0.2s;">
+                <svg viewBox="0 0 24 24" style="width:28px; height:28px; fill:currentColor; margin-right: 15px;"><path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" /></svg>
+            </a>
+            <h1 style="margin: 0; text-align: center; flex-grow: 1; padding-right: 43px;">ORB <span class="highlight">AIDE</span></h1>
+        </div>
+    </header>
+
+    <main class="help-container">
+        <h2>Bienvenue sur l'Aide ORB</h2>
+        <p>Ce guide complet vous explique en détail le fonctionnement de chaque page et fonctionnalité de votre application ORB Tactical Board.</p>
+
+        <details open>
+            <summary>NOUVEAUTÉS : Tri Personnalisé & Tags de Séances</summary>
+            <div class="details-content">
+                <ul>
+                    <li><strong>Tri Personnalisé :</strong> Vous pouvez désormais choisir l'ordre d'affichage de vos dossiers, schémas, fiches et tags dans toute l'application ! Cliquez sur l'icône <svg viewBox="0 0 24 24" style="width:16px; height:16px; fill:currentColor; vertical-align: text-bottom;"><path d="M3,13H21V11H3V13M3,17H21V15H3V17M3,9H21V7H3V9Z"/></svg> située en haut à droite des pages. Une liste s'ouvrira vous permettant de glisser ou d'utiliser les flèches pour modifier l'ordre à votre guise.</li>
+                    <li><strong>Tags Globaux :</strong> Les icônes <svg viewBox="0 0 24 24" style="width:16px; height:16px; fill:currentColor; vertical-align: text-bottom;"><path d="M21.41 11.58L12.41 2.58C12.05 2.22 11.55 2 11 2H4C2.9 2 2 2.9 2 4V11C2 11.55 2.22 12.05 2.59 12.41L11.58 21.41C11.95 21.77 12.45 22 13 22C13.55 22 14.05 21.77 14.41 21.41L21.41 14.41C21.78 14.05 22 13.55 22 13C22 12.45 21.77 11.95 21.41 11.58M13 20L4 11V4H11L20 13L13 20M6.5 5C7.33 5 8 5.67 8 6.5S7.33 8 6.5 8 5 7.33 5 6.5 5.67 5 6.5 5Z"/></svg> remplacent les boutons "Gérer les tags". Vous pouvez dorénavant créer des tags non seulement pour vos exercices, mais aussi pour vos <strong>Séances d'Entraînements</strong>, vos <strong>Fiches PDF</strong> et vos <strong>Archives</strong>.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>1. Accueil (Tableau de Bord)</summary>
+            <div class="details-content">
+                <ul>
+                    <li><strong>Navigation :</strong> L'accueil centralise l'accès à toutes les autres pages via des boutons principaux (Playbook, Bibliothèque, Séance, Calendrier, Effectif, Paramètres, Archives, Aide).</li>
+                    <li><strong>Sauvegarde Cloud :</strong> Vous y trouverez les boutons Google Drive pour sauvegarder (Envoyer) toutes vos données sur votre compte Google ou les restaurer (Charger) sur un nouvel appareil.</li>
+                    <li><strong>Backup Local :</strong> En bas de la page, vous pouvez créer un fichier `.json` contenant toute votre base de données locale (Exporter le Backup), ou en charger un (Importer le Backup).</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>2. Playbook (Dessin de Systèmes)</summary>
+            <div class="details-content">
+                <ul>
+                    <li><strong>Terrain & Joueurs :</strong> Ajoutez des joueurs (Attaque/Défense) et des plots. Déplacez-les librement.</li>
+                    <li><strong>Dessin & Lignes :</strong> Utilisez l'outil Pinceau pour dessiner à main levée, ou créez des flèches rectilignes, courbées et des tracés de dribble via la barre d'outils.</li>
+                    <li><strong>Animation Automatique :</strong> Le ballon peut être assigné à un joueur. Si vous déplacez le joueur avec le ballon, ce dernier le suit.</li>
+                    <li><strong>Paramètres Terrain :</strong> Changez le type de terrain (Entier, Demi, FIBA, NBA) et sa couleur d'accentuation en utilisant la barre de droite.</li>
+                    <li><strong>Sauvegarde :</strong> Cliquez sur "Sauvegarder", choisissez vos Tags pour l'organiser, et enregistrez le système dans la Bibliothèque (ou un dossier spécifique).</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>3. Bibliothèque (Vos Systèmes)</summary>
+            <div class="details-content">
+                <ul>
+                    <li><strong>Organisation :</strong> Retrouvez tous vos systèmes sauvegardés sous forme de cartes.</li>
+                    <li><strong>Dossiers :</strong> Créez des dossiers via le bouton "+" en haut et glissez-y vos systèmes pour les trier par catégorie.</li>
+                    <li><strong>Tags :</strong> Utilisez le bouton "Gérer les Tags" pour créer une liste globale de tags (ex: <em>Pick&Roll</em>, <em>Système Cornes</em>). Ensuite, assignez ces tags à vos systèmes et filtrez votre bibliothèque en cliquant sur les tags en haut de page.</li>
+                    <li><strong>Actions :</strong> Vous pouvez éditer, dupliquer, télécharger en image (.png) ou supprimer vos schémas.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>4. Création de Séances d'Entraînement</summary>
+            <div class="details-content">
+                <ul>
+                    <li><strong>Assemblage :</strong> Dans cette page, vous construisez des plans d'entraînement complets.</li>
+                    <li><strong>Ajout de Blocs :</strong> Cliquez sur "+" pour ajouter un nouvel exercice. Vous pouvez lui donner un nom, une durée et surtout y associer un ou plusieurs dessins depuis votre Bibliothèque.</li>
+                    <li><strong>Organisation :</strong> Réorganisez vos blocs avec les flèches Haut/Bas.</li>
+                    <li><strong>Exportation PDF :</strong> Une fois la séance finalisée, vous pouvez générer un fichier PDF propre (pour l'imprimer ou l'envoyer sur WhatsApp).</li>
+                    <li><strong>Sauvegarde & Dossiers :</strong> Les séances complètes peuvent également être enregistrées dans des dossiers dédiés pour les retrouver plus tard.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>5. Effectif & Joueurs</summary>
+            <div class="details-content">
+                <ul>
+                    <li><strong>Création d'Équipe :</strong> Créez vos différentes catégories (ex: U15 F, Seniors M).</li>
+                    <li><strong>Modale Globale :</strong> Cliquez sur le bouton "Modifier" d'une équipe pour : 
+                        <ul>
+                            <li>Renommer l'équipe.</li>
+                            <li>Lui assigner une de vos couleurs (Noir, Or, Rouge, Jaune ou libre).</li>
+                            <li>Ajouter, supprimer ou modifier tous ses joueurs.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Cartes Joueurs :</strong> Les joueurs d'une équipe affichent un résumé de leur taux de présence global, aux entraînements et aux matchs.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>6. Calendrier (Suivi & Présences)</summary>
+            <div class="details-content">
+                <ul>
+                    <li><strong>Ajout d'Événements :</strong> Cliquez sur une date pour y ajouter un entraînement ou un match.</li>
+                    <li><strong>Liaison Équipes & Séances :</strong> Vous pouvez lier un ou plusieurs effectifs à l'événement, et y attacher un plan d'entraînement sauvegardé.</li>
+                    <li><strong>Faire l'Appel :</strong> Dans le détail de l'événement, vous voyez la liste des joueurs des équipes liées. Vous pouvez noter leur présence (Présent, Absent, ou Blessé). L'option "Blessé" ne pénalise pas le taux de présence global du joueur.</li>
+                    <li><strong>Scores de Match :</strong> S'il s'agit d'un match, vous pouvez entrer votre score et celui de l'adversaire.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>7. Archives & Tri</summary>
+            <div class="details-content">
+                <ul>
+                    <li><strong>Archivage d'Équipe :</strong> Dans la section Effectif, vous pouvez "Archiver" une équipe (par exemple à la fin d'une saison) pour la cacher du menu principal sans perdre ses données.</li>
+                    <li><strong>Gestion des Tags d'Archives :</strong> Cliquez sur "Gérer les Tags" pour créer des dossiers logiques (ex: <em>Saison 2023</em>).</li>
+                    <li><strong>Assignation :</strong> Cliquez sur une équipe archivée pour consulter son effectif, puis cliquez sur "Assigner des Tags" pour l'associer à l'un de vos filtres.</li>
+                    <li><strong>Désarchivage :</strong> Vous pouvez restaurer l'équipe à tout moment pour qu'elle réapparaisse dans l'Effectif actif.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>8. Générateur de Fiches & PDF Studio</summary>
+            <div class="details-content">
+                <ul>
+                    <li><strong>Studio PDF :</strong> Vous permet de créer rapidement des "Fiches Exercices" au format PDF, comprenant un nom, un dessin, un but, et des consignes.</li>
+                    <li><strong>Organisation :</strong> Comme pour les Playbooks et les Séances, les fiches peuvent être organisées dans des dossiers propres à ce module.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>9. Paramètres & Personnalisation</summary>
+            <div class="details-content">
+                <ul>
+                    <li><strong>Thème de l'Application :</strong> Basculez entre le thème Sombre (Noir &amp; Or, par défaut) et le thème Clair pour une meilleure visibilité en extérieur.</li>
+                </ul>
+            </div>
+        </details>
+        
+        <details>
+            <summary>10. Synchronisation Cloud (Sécurité)</summary>
+            <div class="details-content">
+                <ul>
+                    <li>L'application ORB est conçue pour être la plus rapide possible en fonctionnant <strong>nativement hors-ligne</strong> (les données sont stockées sur votre appareil).</li>
+                    <li>Pour protéger vos données ou les partager entre votre téléphone, tablette et PC, connectez votre <strong>Google Drive</strong> (depuis l'Accueil ou les Paramètres).</li>
+                    <li>La sauvegarde est automatique en tâche de fond. Si vous changez d'appareil, connectez votre Drive et cliquez sur "↓ Charger" pour tout récupérer.</li>
+                </ul>
+            </div>
+        </details>
+
+    </main>
+
+    <script>
+        // Applique les thèmes sur toutes les pages
+        if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode');
+    </script>
+</body>
+</html>

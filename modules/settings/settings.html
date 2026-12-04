@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORB - Paramètres</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css">
+    
+    <style>
+        .settings-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: var(--color-container);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lifted);
+            border: 1px solid var(--color-border);
+        }
+        
+        .settings-group {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .settings-group:last-child { border-bottom: none; }
+        
+        .settings-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .settings-row span { font-weight: bold; font-size: 1.1em; }
+        
+        .toggle-btn {
+            background: var(--color-background);
+            border: 1px solid var(--color-border);
+            color: var(--color-text);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Roboto', sans-serif;
+            transition: all 0.2s;
+        }
+        .toggle-btn:hover { background: #e0e0e0; }
+        .toggle-btn.active { background: var(--color-primary); color: white; border-color: var(--color-primary); }
+        
+        body:not(.light-mode) .toggle-btn:hover { background: #444; }
+        
+        .info-text { font-size: 0.85em; opacity: 0.7; margin-top: -5px; line-height: 1.4; }
+
+        .sort-item { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); padding: 10px 15px; margin-bottom: 5px; border-radius: 6px; border: 1px solid var(--color-border); }
+        .sort-btns button { background: none; border: none; color: var(--color-text); cursor: pointer; padding: 5px; }
+        .sort-btns button:hover { color: var(--color-primary); }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-content" style="display: flex; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%;">
+            <a href="../../index.html" class="header-back-btn" style="text-decoration: none; display: flex; align-items: center;">
+                <svg viewBox="0 0 24 24" style="width:28px; height:28px; fill:currentColor; margin-right: 15px;"><path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" /></svg>
+            </a>
+            <h1 style="margin: 0; text-align: center; flex-grow: 1; padding-right: 43px;">ORB <span class="highlight">PARAMÈTRES</span></h1>
+        </div>
+    </header>
+
+    <main class="settings-container">
+        
+        <div class="settings-group">
+            <h2 style="margin-top:0;">Apparence</h2>
+            <div class="settings-row">
+                <span>Mode Clair</span>
+                <button id="theme-toggle-btn" class="toggle-btn">Activer</button>
+            </div>
+            <p class="info-text">Un thème clair classique pour plus de contraste en plein jour.</p>
+        </div>
+
+        <div class="settings-group">
+            <h2>Éditeur Tactique</h2>
+            <div class="settings-row">
+                <span>Mode de tracé</span>
+                <button id="input-mode-btn" class="toggle-btn">Souris</button>
+            </div>
+            <p class="info-text">
+                <strong>Auto :</strong> Souris clic par clic, stylet/tactile en tracé libre.<br>
+                <strong>Souris :</strong> Les lignes se tracent clic par clic.<br>
+                <strong>Stylet :</strong> Dessin libre pour tablettes tactiles (rejet de la paume).
+            </p>
+        </div>
+
+        <div class="settings-group">
+            <h2>Personnalisation de l'Accueil</h2>
+            
+            <div class="settings-row">
+                <span>Afficher Événements (Calendrier)</span>
+                <button id="hub-toggle-calendar" class="toggle-btn">Activer</button>
+            </div>
+            
+            <div class="settings-row">
+                <span>Afficher Séances Épinglées</span>
+                <button id="hub-toggle-plans" class="toggle-btn">Activer</button>
+            </div>
+            
+            <div style="margin-top: 25px; border-top: 1px dashed var(--color-border); padding-top: 15px;">
+                <h3 style="font-size: 1.1em; color: var(--color-primary); margin-top: 0;">Ordre des Boutons</h3>
+                <ul id="hub-button-list" style="list-style: none; padding: 0; margin: 0; max-height: 250px; overflow-y: auto;">
+                    <!-- Rempli par le JS -->
+                </ul>
+            </div>
+        </div>
+
+        <div class="settings-group" style="text-align: center; opacity: 0.6; padding-top: 10px;">
+            <p style="margin: 0; font-weight: bold;">ORB Tactical Board V4</p>
+            <p style="margin: 5px 0 0 0; font-size: 0.9em;">Créé par Augier Flavien</p>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode');
+
+            const themeBtn = document.getElementById('theme-toggle-btn');
+            const inputModeBtn = document.getElementById('input-mode-btn');
+
+            if (localStorage.getItem('theme') === 'light') { themeBtn.textContent = 'Désactiver'; themeBtn.classList.add('active'); }
+            
+            const modeLabels = { auto: 'Auto', mouse: 'Souris', stylus: 'Stylet' };
+            let currentMode = localStorage.getItem('inputMode') || 'auto';
+            if (!modeLabels[currentMode]) currentMode = 'auto';
+            inputModeBtn.textContent = modeLabels[currentMode];
+            if (currentMode === 'stylus') inputModeBtn.classList.add('active');
+
+            themeBtn.addEventListener('click', () => {
+                document.body.classList.toggle('light-mode');
+                const isLight = document.body.classList.contains('light-mode');
+                localStorage.setItem('theme', isLight ? 'light' : 'dark');
+                themeBtn.textContent = isLight ? 'Désactiver' : 'Activer';
+                themeBtn.classList.toggle('active', isLight);
+            });
+
+            inputModeBtn.addEventListener('click', () => {
+                const order = ['auto', 'mouse', 'stylus'];
+                const current = localStorage.getItem('inputMode') || 'auto';
+                const next = order[(order.indexOf(current) + 1) % order.length];
+                localStorage.setItem('inputMode', next);
+                inputModeBtn.textContent = modeLabels[next];
+                inputModeBtn.classList.toggle('active', next === 'stylus');
+            });
+
+            // --- GESTION DE L'ACCUEIL ---
+            const btnToggleCalendar = document.getElementById('hub-toggle-calendar');
+            const btnTogglePlans = document.getElementById('hub-toggle-plans');
+            
+            const isCalendarShown = localStorage.getItem('hubShowCalendar') !== 'false';
+            const isPlansShown = localStorage.getItem('hubShowPlans') !== 'false';
+            
+            if (isCalendarShown) { btnToggleCalendar.textContent = 'Désactiver'; btnToggleCalendar.classList.add('active'); }
+            if (isPlansShown) { btnTogglePlans.textContent = 'Désactiver'; btnTogglePlans.classList.add('active'); }
+
+            btnToggleCalendar.addEventListener('click', () => {
+                const willShow = btnToggleCalendar.textContent === 'Activer';
+                localStorage.setItem('hubShowCalendar', willShow);
+                btnToggleCalendar.textContent = willShow ? 'Désactiver' : 'Activer';
+                btnToggleCalendar.classList.toggle('active', willShow);
+            });
+
+            btnTogglePlans.addEventListener('click', () => {
+                const willShow = btnTogglePlans.textContent === 'Activer';
+                localStorage.setItem('hubShowPlans', willShow);
+                btnTogglePlans.textContent = willShow ? 'Désactiver' : 'Activer';
+                btnTogglePlans.classList.toggle('active', willShow);
+            });
+
+            // --- TRI DES BOUTONS ---
+            const defaultButtonOrder = [
+                { id: 'board', label: 'Playbook' },
+                { id: 'library', label: 'Bibliothèque' },
+                { id: 'planner', label: 'Planificateur' },
+                { id: 'sheet', label: 'Fiches' },
+                { id: 'calendar', label: 'Calendrier' },
+                { id: 'roster', label: 'Effectif' },
+                { id: 'archive', label: 'Archives' },
+                { id: 'export', label: 'Exporter' },
+                { id: 'import', label: 'Restaurer' },
+                { id: 'drive', label: 'Google Drive' },
+                { id: 'settings', label: 'Paramètres' },
+                { id: 'help', label: 'Aide' }
+            ];
+            
+            const savedOrderIds = localStorage.getItem('hubButtonOrder') 
+                ? JSON.parse(localStorage.getItem('hubButtonOrder')) 
+                : defaultButtonOrder.map(b => b.id);
+            
+            let currentOrder = savedOrderIds.map(id => defaultButtonOrder.find(b => b.id === id)).filter(Boolean);
+            
+            defaultButtonOrder.forEach(btn => {
+                if (!currentOrder.some(b => b.id === btn.id)) currentOrder.push(btn);
+            });
+
+            const buttonList = document.getElementById('hub-button-list');
+
+            function renderButtonList() {
+                buttonList.innerHTML = '';
+                currentOrder.forEach((btn, index) => {
+                    const li = document.createElement('li');
+                    li.className = 'sort-item';
+                    li.innerHTML = `
+                        <span>${index + 1}. ${btn.label}</span>
+                        <div class="sort-btns">
+                            <button onclick="window.moveButton(${index}, -1)" ${index === 0 ? 'disabled style="opacity:0.3"' : ''}>▲</button>
+                            <button onclick="window.moveButton(${index}, 1)" ${index === currentOrder.length - 1 ? 'disabled style="opacity:0.3"' : ''}>▼</button>
+                        </div>
+                    `;
+                    buttonList.appendChild(li);
+                });
+                localStorage.setItem('hubButtonOrder', JSON.stringify(currentOrder.map(b => b.id)));
+            }
+
+            window.moveButton = (index, dir) => {
+                const targetIndex = index + dir;
+                if (targetIndex >= 0 && targetIndex < currentOrder.length) {
+                    const temp = currentOrder[index];
+                    currentOrder[index] = currentOrder[targetIndex];
+                    currentOrder[targetIndex] = temp;
+                    renderButtonList();
+                }
+            };
+
+            renderButtonList();
+        });
+    </script>
+    <script src="../../core/dialog.js"></script>
+    <script src="../../core/sync.js"></script>
+</body>
+</html>
